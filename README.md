@@ -1,20 +1,35 @@
-Brain Tumor Segmentation using U-Net (BraTS 2020)
-This repository contains a deep learning pipeline for the automated segmentation of brain tumors from multi-modal MRI scans using the BraTS 2020 dataset. The model effectively identifies and delineates three distinct tumor sub-regions: the necrotic core, peritumoral edema, and enhancing tumor.
+# Brain Tumor Segmentation (BraTS 2020)
 
-Project Highlights
-Architecture: Optimized 2D U-Net for dense, multi-class pixel-wise classification.
+This repository implements a deep learning pipeline for automated, multi-class segmentation of brain tumors from volumetric MRI scans using a **2D U-Net** architecture.
 
-Data Handling: Custom Data Generator to efficiently process 3D volumes (T1ce and FLAIR) in batches, preventing memory overflow.
+## Project Overview
+Accurate segmentation is vital for oncological treatment planning. This project utilizes the **BraTS 2020** dataset to delineate three tumor sub-regions:
+* **Necrotic Core (NCR)**
+* **Peritumoral Edema (ED)**
+* **Enhancing Tumor (ET)**
 
-Preprocessing: Targeted slice extraction (indices 60–135), spatial resizing to 128x128, and label remapping.
+## Technical Specifications
+* **Architecture:** 2D U-Net (Encoder-Decoder with skip connections).
+* **Frameworks:** TensorFlow, Keras.
+* **Input Modalities:** Dual-channel input utilizing **T1ce** and **T2-FLAIR** sequences.
+* **Optimization:** Custom **DataGenerator** for memory-efficient batch processing.
+* **Preprocessing:** * Informative slice extraction (indices 60–135).
+    * Bilinear spatial resizing to 128 x 128.
+    * One-Hot Encoding for multi-class semantic labels.
 
-Evaluation: Comprehensive assessment using Dice Coefficient, Mean IoU, Sensitivity, and Specificity.
+## Performance Metrics
+Evaluated on an unseen test set:
 
-Results
-The model demonstrates strong generalization on unseen test data:
+| Metric | Score |
+| :--- | :--- |
+| **Accuracy** | 99.27% |
+| **Precision** | 99.34% |
+| **Sensitivity (Recall)** | 99.16% |
+| **Specificity** | 99.78% |
+| **Global Dice Coefficient** | 0.6480 |
+| **Mean IoU** | 0.8426 |
 
-Global Dice Coefficient: 0.6480
-
-Accuracy: >99%
-
-Per-Class Dice: Edema (0.7667), Enhancing (0.7395), Necrotic (0.5916).
+### Class-Specific Dice Coefficients
+* **Peritumoral Edema:** 0.7667
+* **Enhancing Tumor:** 0.7395
+* **Necrotic Core:** 0.5916
